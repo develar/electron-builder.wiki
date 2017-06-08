@@ -325,18 +325,14 @@ Some standard fields should be defined in the `package.json`.
 
 **Kind**: interface of [<code>electron-builder</code>](#module_electron-builder)  
 **Properties**
-* <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](electron-builder-core#RepositoryInfo)
-* <a name="Metadata-dependencies"></a>`dependencies` Object&lt;String, any&gt;
-* <a name="Metadata-version"></a>`version` String
 * <a name="Metadata-name"></a>**`name`** String - The application name.
-* <a name="Metadata-productName"></a>`productName` String
 * <a name="Metadata-description"></a>`description` String - The application description.
-* <a name="Metadata-main"></a>`main` String
-* <a name="Metadata-author"></a>`author` [AuthorMetadata](electron-builder-core#AuthorMetadata)
 * <a name="Metadata-homepage"></a>`homepage` String - The url to the project [homepage](https://docs.npmjs.com/files/package.json#homepage) (NuGet Package `projectUrl` (optional) or Linux Package URL (required)).
   
   If not specified and your project repository is public on GitHub, it will be `https://github.com/${user}/${project}` by default.
-* <a name="Metadata-license"></a>`license` String - linux-only.* The [license](https://docs.npmjs.com/files/package.json#license) name.
+* <a name="Metadata-license"></a>`license` String - *linux-only.* The [license](https://docs.npmjs.com/files/package.json#license) name.
+* <a name="Metadata-author"></a>`author` [AuthorMetadata](electron-builder-core#AuthorMetadata)
+* <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](electron-builder-core#RepositoryInfo)
 * <a name="Metadata-build"></a>`build` [Config](#Config)
 <!-- end of generated block -->
 
