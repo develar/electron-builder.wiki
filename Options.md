@@ -111,11 +111,11 @@ You can use [file macros](#file-macros) in the `from` and `to` fields as well.
 <!-- do not edit. start of generated block -->
 <a name="Config"></a>
 
-## `Config` ⇐ <code>[PlatformSpecificBuildOptions](electron-builder-core#PlatformSpecificBuildOptions)</code>
+## `Config` ⇐ <code>[PlatformSpecificBuildOptions](electron-builder#PlatformSpecificBuildOptions)</code>
 Configuration Options
 
 **Kind**: interface of [<code>electron-builder</code>](#module_electron-builder)  
-**Extends**: <code>[PlatformSpecificBuildOptions](electron-builder-core#PlatformSpecificBuildOptions)</code>  
+**Extends**: <code>[PlatformSpecificBuildOptions](electron-builder#PlatformSpecificBuildOptions)</code>  
 **Properties**
 * <a name="Config-appId"></a>`appId` = `com.electron.${name}` String - The application id. Used as [CFBundleIdentifier](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/20001431-102070) for MacOS and as [Application User Model ID](https://msdn.microsoft.com/en-us/library/windows/desktop/dd378459(v=vs.85).aspx) for Windows (NSIS target only, Squirrel.Windows not supported). It is strongly recommended that an explicit ID be set.
 * <a name="Config-copyright"></a>`copyright` = `Copyright © year ${author}` String - The human-readable copyright line for the app.
@@ -125,15 +125,21 @@ Configuration Options
   
   Glob rules the same as for [files](#multiple-glob-patterns).
 * <a name="Config-extraFiles"></a>`extraFiles` Array&lt;String | [FilePattern](electron-builder-core#FilePattern)&gt; | [FilePattern](electron-builder-core#FilePattern) | String - The same as [extraResources](#Config-extraResources) but copy into the app's content directory (`Contents` for MacOS, root directory for Linux/Windows).
-* <a name="Config-asar"></a>`asar` = `true` [AsarOptions](electron-builder-core#AsarOptions) | Boolean - Whether to package the application's source code into an archive, using [Electron's archive format](http://electron.atom.io/docs/tutorial/application-packaging/).
+* <a name="Config-asar"></a>`asar` = `true` [AsarOptions](electron-builder#AsarOptions) | Boolean - Whether to package the application's source code into an archive, using [Electron's archive format](http://electron.atom.io/docs/tutorial/application-packaging/).
   
   Node modules, that must be unpacked, will be detected automatically, you don't need to explicitly set [asarUnpack](#Config-asarUnpack) - please file issue if this doesn't work.
 * <a name="Config-asarUnpack"></a>`asarUnpack` Array&lt;String&gt; | String - A [glob patterns](#file-patterns) relative to the [app directory](#MetadataDirectories-app), which specifies which files to unpack when creating the [asar](http://electron.atom.io/docs/tutorial/application-packaging/) archive.
-* <a name="Config-fileAssociations"></a>`fileAssociations` Array&lt;[FileAssociation](electron-builder-core#FileAssociation)&gt; | [FileAssociation](electron-builder-core#FileAssociation) - File associations.
+* <a name="Config-fileAssociations"></a>`fileAssociations`<a name="FileAssociation"></a> - File associations.
+  * <a name="FileAssociation-ext"></a>**`ext`** String | Array&lt;String&gt; - The extension (minus the leading period). e.g. `png`.
+  * <a name="FileAssociation-name"></a>`name` String - The name. e.g. `PNG`. Defaults to `ext`.
+  * <a name="FileAssociation-description"></a>`description` String - *windows-only.* The description.
+  * <a name="FileAssociation-icon"></a>`icon` String - The path to icon (`.icns` for MacOS and `.ico` for Windows), relative to `build` (build resources directory). Defaults to `${firstExt}.icns`/`${firstExt}.ico` (if several extensions specified, first is used) or to application icon.
+  * <a name="FileAssociation-role"></a>`role` = `Editor` String - *macOS-only* The app’s role with respect to the type. The value can be `Editor`, `Viewer`, `Shell`, or `None`. Corresponds to `CFBundleTypeRole`.
+  * <a name="FileAssociation-isPackage"></a>`isPackage` Boolean - *macOS-only* Whether the document is distributed as a bundle. If set to true, the bundle directory is treated as a file. Corresponds to `LSTypeIsPackage`.
 * <a name="Config-protocols"></a>`protocols`<a name="Protocol"></a> - URL protocol schemes.
   * <a name="Protocol-name"></a>**`name`** String - The name. e.g. `IRC server URL`.
-  * <a name="Protocol-role"></a>`role` = `Editor` "Editor" | "Viewer" | "Shell" | "None" - *macOS-only* The app’s role with respect to the type.
   * <a name="Protocol-schemes"></a>**`schemes`** Array&lt;String&gt; - The schemes. e.g. `["irc", "ircs"]`.
+  * <a name="Protocol-role"></a>`role` = `Editor` "Editor" | "Viewer" | "Shell" | "None" - *macOS-only* The app’s role with respect to the type.
 * <a name="Config-compression"></a>`compression` = `normal` "store" | "normal" | "maximum" - The compression level. If you want to rapidly test build, `store` can reduce build time significantly.
 * <a name="Config-afterPack"></a>`afterPack` callback - *programmatic API only* The function to be run after pack (but before pack into distributable format and sign). Promise must be returned.
 * <a name="Config-beforeBuild"></a>`beforeBuild` callback - *programmatic API only* The function to be run before dependencies are installed or rebuilt. Works when `npmRebuild` is set to `true`. Promise must be returned. Resolving to `false` will skip dependencies install or rebuild.
