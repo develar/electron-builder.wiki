@@ -222,9 +222,7 @@ Configuration Options
   * <a name="WinBuildOptions-timeStampServer"></a>`timeStampServer` = `http://timestamp.verisign.com/scripts/timstamp.dll` String - The URL of the time stamp server.
   * <a name="WinBuildOptions-publisherName"></a>`publisherName` String | Array&lt;String&gt; - [The publisher name](https://github.com/electron-userland/electron-builder/issues/1187#issuecomment-278972073), exactly as in your code signed certificate. Several names can be provided. Defaults to common name from your code signing certificate.
   * <a name="WinBuildOptions-forceCodeSigningVerification"></a>`forceCodeSigningVerification` = `true` Boolean - Whether to verify the signature of an available update before installation. The [publisher name](WinBuildOptions#publisherName) will be used for the signature verification.
-* <a name="Config-nsis"></a>`nsis`<a name="NsisOptions"></a> - NSIS specific options.
-  
-  See [NSIS target notes](https://github.com/electron-userland/electron-builder/wiki/NSIS).
+* <a name="Config-nsis"></a>`nsis`<a name="NsisOptions"></a> - NSIS options. See [NSIS target notes](https://github.com/electron-userland/electron-builder/wiki/NSIS).
   * <a name="NsisOptions-oneClick"></a>`oneClick` = `true` Boolean - One-click installation.
   * <a name="NsisOptions-perMachine"></a>`perMachine` = `false` Boolean - If `oneClick` is `true` (default): Install per all users (per-machine).
     
@@ -253,22 +251,22 @@ Configuration Options
   * <a name="NsisOptions-artifactName"></a>`artifactName` String - The [artifact file name pattern](https://github.com/electron-userland/electron-builder/wiki/Options#artifact-file-name-pattern). Defaults to `${productName} Setup ${version}.${ext}`.
   * <a name="NsisOptions-unicode"></a>`unicode` = `true` Boolean - Whether to create [Unicode installer](http://nsis.sourceforge.net/Docs/Chapter1.html#intro-unicode).
   * <a name="NsisOptions-deleteAppDataOnUninstall"></a>`deleteAppDataOnUninstall` = `false` Boolean - *one-click installer only.* Whether to delete app data on uninstall.
-* <a name="Config-nsisWeb"></a>`nsisWeb`<a name="NsisWebOptions"></a> - Web Installer Specific Options.
+* <a name="Config-nsisWeb"></a>`nsisWeb`<a name="NsisWebOptions"></a> - Web Installer specific options.
   * <a name="NsisWebOptions-appPackageUrl"></a>`appPackageUrl` String - The application package download URL. Optional — by default computed using publish configuration.
     
     URL like `https://example.com/download/latest` allows web installer to be version independent (installer will download latest application package).
     
     Custom `X-Arch` http header is set to `32` or `64`.
   * <a name="NsisWebOptions-artifactName"></a>`artifactName` String - The [artifact file name pattern](https://github.com/electron-userland/electron-builder/wiki/Options#artifact-file-name-pattern). Defaults to `${productName} Web Setup ${version}.${ext}`.
-* <a name="Config-portable"></a>`portable`<a name="PortableOptions"></a> - Portable Specific Options.
+* <a name="Config-portable"></a>`portable`<a name="PortableOptions"></a> - Portable specific options.
   * <a name="PortableOptions-requestExecutionLevel"></a>`requestExecutionLevel` = `user` "user" | "highest" | "admin" - The [requested execution level](http://nsis.sourceforge.net/Reference/RequestExecutionLevel) for Windows.
-* <a name="Config-appx"></a>`appx`<a name="AppXOptions"></a> - AppX Options. See [Windows AppX docs](https://msdn.microsoft.com/en-us/library/windows/apps/br211453.aspx).
+* <a name="Config-appx"></a>`appx`<a name="AppXOptions"></a> - AppX options. See [Windows AppX docs](https://msdn.microsoft.com/en-us/library/windows/apps/br211453.aspx).
   * <a name="AppXOptions-backgroundColor"></a>`backgroundColor` String - The background color of the app tile. See: [Visual Elements](https://msdn.microsoft.com/en-us/library/windows/apps/br211471.aspx).
   * <a name="AppXOptions-publisher"></a>`publisher` String - Describes the publisher information in a form `CN=your name exactly as in your cert`. The Publisher attribute must match the publisher subject information of the certificate used to sign a package. By default will be extracted from code sign certificate.
   * <a name="AppXOptions-displayName"></a>`displayName` String - A friendly name that can be displayed to users. Corresponds to [Properties.DisplayName](https://msdn.microsoft.com/en-us/library/windows/apps/br211432.aspx).
   * <a name="AppXOptions-publisherDisplayName"></a>`publisherDisplayName` String - A friendly name for the publisher that can be displayed to users. Corresponds to [Properties.PublisherDisplayName](https://msdn.microsoft.com/en-us/library/windows/apps/br211460.aspx).
   * <a name="AppXOptions-identityName"></a>`identityName` String - Describes the contents of the package. The Name attribute is case-sensitive. Corresponds to [Identity.Name](https://msdn.microsoft.com/en-us/library/windows/apps/br211441.aspx).
-* <a name="Config-squirrelWindows"></a>`squirrelWindows`<a name="SquirrelWindowsOptions"></a> - Squirrel.Windows Options.
+* <a name="Config-squirrelWindows"></a>`squirrelWindows`<a name="SquirrelWindowsOptions"></a> - Squirrel.Windows options.
   
   To use Squirrel.Windows please install `electron-builder-squirrel-windows` dependency. Squirrel.Windows target is maintained, but deprecated. Please use `nsis` instead.
   * <a name="SquirrelWindowsOptions-iconUrl"></a>`iconUrl` String - A URL to an ICO file to use as the application icon (displayed in Control Panel > Programs and Features). Defaults to the Electron icon.
@@ -281,7 +279,7 @@ Configuration Options
   * <a name="SquirrelWindowsOptions-remoteReleases"></a>`remoteReleases` String | Boolean - A URL to your existing updates. Or `true` to automatically set to your GitHub repository. If given, these will be downloaded to create delta updates.
   * <a name="SquirrelWindowsOptions-remoteToken"></a>`remoteToken` String - Authentication token for remote updates
   * <a name="SquirrelWindowsOptions-useAppIdAsId"></a>`useAppIdAsId` Boolean - Use `appId` to identify package instead of `name`.
-* <a name="Config-linux"></a>`linux`<a name="LinuxBuildOptions"></a> - Linux Options
+* <a name="Config-linux"></a>`linux`<a name="LinuxBuildOptions"></a> - Linux options.
   * <a name="LinuxBuildOptions-category"></a>`category` String - The [application category](https://specifications.freedesktop.org/menu-spec/latest/apa.html#main-category-registry).
   * <a name="LinuxBuildOptions-packageCategory"></a>`packageCategory` String - The [package category](https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Section). Not applicable for AppImage.
   * <a name="LinuxBuildOptions-description"></a>`description` String - As [description](#Metadata-description) from application package.json, but allows you to specify different for Linux.
@@ -294,11 +292,11 @@ Configuration Options
   * <a name="LinuxBuildOptions-executableName"></a>`executableName` String - The executable name. Defaults to `productName`. Cannot be specified per target, allowed only in the `linux`.
   * <a name="LinuxBuildOptions-icon"></a>`icon` String - The path to icon set directory, relative to the the [build resources](https://github.com/electron-userland/electron-builder/wiki/Options#MetadataDirectories-buildResources) or to the project directory. The icon filename must contain the size (e.g. 32x32.png) of the icon. By default will be generated automatically based on the macOS icns file.
   * <a name="LinuxBuildOptions-synopsis"></a>`synopsis` String - The [short description](https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Description).
-* <a name="Config-deb"></a>`deb`<a name="DebOptions"></a> - Debian Package Specific Options
+* <a name="Config-deb"></a>`deb`<a name="DebOptions"></a> - Debian package specific options.
   * <a name="DebOptions-compression"></a>`compression` = `xz` "gz" | "bzip2" | "xz" - The compression type.
   * <a name="DebOptions-priority"></a>`priority` String - The [Priority](https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Priority) attribute.
   * <a name="DebOptions-depends"></a>`depends` Array&lt;String&gt; - Package dependencies. Defaults to `["gconf2", "gconf-service", "libnotify4", "libappindicator1", "libxtst6", "libnss3"]`.
-* <a name="Config-snap"></a>`snap`<a name="SnapOptions"></a> - [Snap](http://snapcraft.io) Options
+* <a name="Config-snap"></a>`snap`<a name="SnapOptions"></a> - [Snap](http://snapcraft.io) options.
   * <a name="SnapOptions-confinement"></a>`confinement` = `strict` "devmode" | "strict" | "classic" - The type of [confinement](https://snapcraft.io/docs/reference/confinement) supported by the snap.
   * <a name="SnapOptions-summary"></a>`summary` String - The 78 character long summary. Defaults to [productName](#Config-productName).
   * <a name="SnapOptions-grade"></a>`grade` = `stable` "devel" | "stable" - The quality grade of the snap. It can be either `devel` (i.e. a development version of the snap, so not to be published to the “stable” or “candidate” channels) or “stable” (i.e. a stable release or release candidate, which can be released to all channels).
