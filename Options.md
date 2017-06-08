@@ -129,14 +129,14 @@ Configuration Options
   
   Node modules, that must be unpacked, will be detected automatically, you don't need to explicitly set [asarUnpack](#Config-asarUnpack) - please file issue if this doesn't work.
 * <a name="Config-asarUnpack"></a>`asarUnpack` Array&lt;String&gt; | String - A [glob patterns](#file-patterns) relative to the [app directory](#MetadataDirectories-app), which specifies which files to unpack when creating the [asar](http://electron.atom.io/docs/tutorial/application-packaging/) archive.
-* <a name="Config-fileAssociations"></a>`fileAssociations`<a name="FileAssociation"></a> - File associations.
+* <a name="Config-fileAssociations"></a>`fileAssociations` Array&lt;[FileAssociation](#FileAssociation)&gt; | [FileAssociation](#FileAssociation)<a name="FileAssociation"></a> - File associations.
   * <a name="FileAssociation-ext"></a>**`ext`** String | Array&lt;String&gt; - The extension (minus the leading period). e.g. `png`.
   * <a name="FileAssociation-name"></a>`name` String - The name. e.g. `PNG`. Defaults to `ext`.
   * <a name="FileAssociation-description"></a>`description` String - *windows-only.* The description.
   * <a name="FileAssociation-icon"></a>`icon` String - The path to icon (`.icns` for MacOS and `.ico` for Windows), relative to `build` (build resources directory). Defaults to `${firstExt}.icns`/`${firstExt}.ico` (if several extensions specified, first is used) or to application icon.
   * <a name="FileAssociation-role"></a>`role` = `Editor` String - *macOS-only* The app’s role with respect to the type. The value can be `Editor`, `Viewer`, `Shell`, or `None`. Corresponds to `CFBundleTypeRole`.
   * <a name="FileAssociation-isPackage"></a>`isPackage` Boolean - *macOS-only* Whether the document is distributed as a bundle. If set to true, the bundle directory is treated as a file. Corresponds to `LSTypeIsPackage`.
-* <a name="Config-protocols"></a>`protocols`<a name="Protocol"></a> - URL protocol schemes.
+* <a name="Config-protocols"></a>`protocols` Array&lt;[Protocol](#Protocol)&gt; | [Protocol](#Protocol)<a name="Protocol"></a> - URL protocol schemes.
   * <a name="Protocol-name"></a>**`name`** String - The name. e.g. `IRC server URL`.
   * <a name="Protocol-schemes"></a>**`schemes`** Array&lt;String&gt; - The schemes. e.g. `["irc", "ircs"]`.
   * <a name="Protocol-role"></a>`role` = `Editor` "Editor" | "Viewer" | "Shell" | "None" - *macOS-only* The app’s role with respect to the type.
