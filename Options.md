@@ -333,7 +333,8 @@ Some standard fields should be defined in the `package.json`.
 * <a name="Metadata-author"></a>`author`<a name="AuthorMetadata"></a>
   * <a name="AuthorMetadata-name"></a>**`name`** String
   * <a name="AuthorMetadata-email"></a>`email` String
-* <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](#RepositoryInfo)
+* <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](#RepositoryInfo)<a name="RepositoryInfo"></a> - The [repository](https://docs.npmjs.com/files/package.json#repository).
+  * <a name="RepositoryInfo-url"></a>**`url`** String
 * <a name="Metadata-build"></a>`build` [Config](#Config)
 <!-- end of generated block -->
 
