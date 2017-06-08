@@ -161,7 +161,7 @@ Configuration Options
 * <a name="Config-buildVersion"></a>`buildVersion` String - The build version. Maps to the `CFBundleVersion` on macOS, and `FileVersion` metadata property on Windows. Defaults to the `version`. If `TRAVIS_BUILD_NUMBER` or `APPVEYOR_BUILD_NUMBER` or `CIRCLE_BUILD_NUM` or `BUILD_NUMBER` or `bamboo.buildNumber` env defined, it will be used as a build version (`version.build_number`).
 * <a name="Config-electronCompile"></a>`electronCompile` Boolean - Whether to use [electron-compile](http://github.com/electron/electron-compile) to compile app. Defaults to `true` if `electron-compile` in the dependencies. And `false` if in the `devDependencies` or doesn't specified.
 * <a name="Config-detectUpdateChannel"></a>`detectUpdateChannel` = `true` Boolean - Whether to infer update channel from application version prerelease components. e.g. if version `0.12.1-alpha.1`, channel will be set to `alpha`. Otherwise to `latest`.
-* <a name="Config-mac"></a>`mac`<a name="MacOptions"></a> - macOS Specific Options.
+* <a name="Config-mac"></a>`mac`<a name="MacOptions"></a> - macOS options.
   * <a name="MacOptions-category"></a>`category` String - The application category type, as shown in the Finder via *View -> Arrange by Application Category* when viewing the Applications directory.
     
     For example, `"category": "public.app-category.developer-tools"` will set the application category to *Developer Tools*.
@@ -180,7 +180,7 @@ Configuration Options
   * <a name="MacOptions-extendInfo"></a>`extendInfo` any - The extra entries for `Info.plist`.
   * <a name="MacOptions-binaries"></a>`binaries` Array&lt;String&gt; - Paths of any extra binaries that need to be signed.
   * <a name="MacOptions-requirements"></a>`requirements` String - Path of [requirements file](https://developer.apple.com/library/mac/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html) used in signing. Not applicable for MAS.
-* <a name="Config-mas"></a>`mas`<a name="MasBuildOptions"></a> - MAS (Mac Application Store) Options.
+* <a name="Config-mas"></a>`mas`<a name="MasBuildOptions"></a> - MAS (Mac Application Store) options.
   * <a name="MasBuildOptions-entitlements"></a>`entitlements` String - The path to entitlements file for signing the app. `build/entitlements.mas.plist` will be used if exists (it is a recommended way to set). Otherwise [default](https://github.com/electron-userland/electron-osx-sign/blob/master/default.entitlements.mas.plist).
   * <a name="MasBuildOptions-entitlementsInherit"></a>`entitlementsInherit` String - The path to child entitlements which inherit the security settings for signing frameworks and bundles of a distribution. `build/entitlements.mas.inherit.plist` will be used if exists (it is a recommended way to set). Otherwise [default](https://github.com/electron-userland/electron-osx-sign/blob/master/default.entitlements.mas.inherit.plist).
   * <a name="MasBuildOptions-binaries"></a>`binaries` Array&lt;String&gt; - Paths of any extra binaries that need to be signed.
@@ -206,7 +206,7 @@ Configuration Options
   * <a name="PkgOptions-scripts"></a>`scripts` = `build/pkg-scripts` String - The scripts directory, relative to `build` (build resources directory). The scripts can be in any language so long as the files are marked executable and have the appropriate shebang indicating the path to the interpreter. Scripts are required to be executable (`chmod +x file`). See: [Scripting in installer packages](http://macinstallers.blogspot.de/2012/07/scripting-in-installer-packages.html).
   * <a name="PkgOptions-installLocation"></a>`installLocation` = `/Applications` String - The install location.
   * <a name="PkgOptions-identity"></a>`identity` String
-* <a name="Config-win"></a>`win`<a name="WinBuildOptions"></a> - Windows Specific Options.
+* <a name="Config-win"></a>`win`<a name="WinBuildOptions"></a> - Windows options.
   * <a name="WinBuildOptions-target"></a>`target` = `nsis` String | [TargetConfig](electron-builder-core#TargetConfig) | Array - Target package type: list of `nsis`, `nsis-web` (Web installer), `portable` (portable app without installation), `appx`, `squirrel`, `7z`, `zip`, `tar.xz`, `tar.lz`, `tar.gz`, `tar.bz2`, `dir`. AppX package can be built only on Windows 10.
     
     To use Squirrel.Windows please install `electron-builder-squirrel-windows` dependency.
