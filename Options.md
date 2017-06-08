@@ -333,7 +333,7 @@ Some standard fields should be defined in the `package.json`.
 * <a name="Metadata-author"></a>`author`<a name="AuthorMetadata"></a>
   * <a name="AuthorMetadata-name"></a>**`name`** String
   * <a name="AuthorMetadata-email"></a>`email` String
-* <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](electron-builder-core#RepositoryInfo)
+* <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](#RepositoryInfo)
 * <a name="Metadata-build"></a>`build` [Config](#Config)
 <!-- end of generated block -->
 
