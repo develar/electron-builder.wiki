@@ -320,7 +320,6 @@ Configuration Options
 * <a name="Config-apk"></a>`apk` [LinuxTargetSpecificOptions](electron-builder#LinuxTargetSpecificOptions)<a name="Metadata"></a>
 
 ## `Metadata`
-Fields in the package.json
 Some standard fields should be defined in the `package.json`.
 
 **Kind**: interface of [<code>electron-builder</code>](#module_electron-builder)  
