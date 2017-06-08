@@ -331,7 +331,9 @@ Some standard fields should be defined in the `package.json`.
   
   If not specified and your project repository is public on GitHub, it will be `https://github.com/${user}/${project}` by default.
 * <a name="Metadata-license"></a>`license` String - *linux-only.* The [license](https://docs.npmjs.com/files/package.json#license) name.
-* <a name="Metadata-author"></a>`author` [AuthorMetadata](electron-builder-core#AuthorMetadata)
+* <a name="Metadata-author"></a>`author`<a name="AuthorMetadata"></a>
+  * <a name="AuthorMetadata-name"></a>**`name`** String
+  * <a name="AuthorMetadata-email"></a>`email` String
 * <a name="Metadata-repository"></a>`repository` String | [RepositoryInfo](electron-builder-core#RepositoryInfo)
 * <a name="Metadata-build"></a>`build` [Config](#Config)
 <!-- end of generated block -->
