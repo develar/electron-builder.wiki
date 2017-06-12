@@ -118,9 +118,6 @@ Emitted on progress. Only supported over Windows build, since `Squirrel.Mac` [do
         * [`.updateCancelled(handler)`](#module_electron-updater.UpdaterSignal+updateCancelled)
         * [`.updateDownloaded(handler)`](#module_electron-updater.UpdaterSignal+updateDownloaded)
 
-
-* * *
-
 <a name="AppUpdater"></a>
 
 ### AppUpdater ⇐ <code>internal:EventEmitter</code>
@@ -146,18 +143,12 @@ Emitted on progress. Only supported over Windows build, since `Squirrel.Mac` [do
     * [`.loadUpdateConfig()`](#module_electron-updater.AppUpdater+loadUpdateConfig) ⇒ <code>Promise&lt;any&gt;</code>
     * [`.quitAndInstall(isSilent)`](#module_electron-updater.AppUpdater+quitAndInstall)
 
-
-* * *
-
 <a name="module_electron-updater.AppUpdater+checkForUpdates"></a>
 
 #### `appUpdater.checkForUpdates()` ⇒ <code>Promise&lt;[UpdateCheckResult](electron-updater#UpdateCheckResult)&gt;</code>
 Asks the server whether there is an update.
 
 **Kind**: instance method of [<code>AppUpdater</code>](#AppUpdater)  
-
-* * *
-
 <a name="module_electron-updater.AppUpdater+downloadUpdate"></a>
 
 #### `appUpdater.downloadUpdate(cancellationToken)` ⇒ <code>Promise&lt;any&gt;</code>
@@ -170,16 +161,10 @@ Start downloading update manually. You can use this method if `autoDownload` opt
 | --- | --- |
 | cancellationToken | <code>[CancellationToken](electron-builder-http#CancellationToken)</code> | 
 
-
-* * *
-
 <a name="module_electron-updater.AppUpdater+getFeedURL"></a>
 
 #### `appUpdater.getFeedURL()` ⇒ <code>undefined</code> \| <code>null</code> \| <code>String</code>
 **Kind**: instance method of [<code>AppUpdater</code>](#AppUpdater)  
-
-* * *
-
 <a name="module_electron-updater.AppUpdater+setFeedURL"></a>
 
 #### `appUpdater.setFeedURL(options)`
@@ -191,16 +176,10 @@ Configure update provider. If value is `string`, [module:electron-builder-http/o
 | --- | --- | --- |
 | options | <code>[PublishConfiguration](Publishing-Artifacts#PublishConfiguration)</code> \| <code>[GenericServerOptions](Publishing-Artifacts#GenericServerOptions)</code> \| <code>[S3Options](Publishing-Artifacts#S3Options)</code> \| <code>[BintrayOptions](Publishing-Artifacts#BintrayOptions)</code> \| <code>[GithubOptions](Publishing-Artifacts#GithubOptions)</code> \| <code>String</code> | If you want to override configuration in the `app-update.yml`. |
 
-
-* * *
-
 <a name="module_electron-updater.AppUpdater+loadUpdateConfig"></a>
 
 #### `appUpdater.loadUpdateConfig()` ⇒ <code>Promise&lt;any&gt;</code>
 **Kind**: instance method of [<code>AppUpdater</code>](#AppUpdater)  
-
-* * *
-
 <a name="module_electron-updater.AppUpdater+quitAndInstall"></a>
 
 #### `appUpdater.quitAndInstall(isSilent)`
@@ -216,9 +195,6 @@ This is different from the normal quit event sequence.
 | --- | --- | --- |
 | isSilent | <code>Boolean</code> | *windows-only* Runs the installer in silent mode. |
 
-
-* * *
-
 <a name="UpdaterSignal"></a>
 
 ### UpdaterSignal
@@ -229,9 +205,6 @@ This is different from the normal quit event sequence.
     * [`.progress(handler)`](#module_electron-updater.UpdaterSignal+progress)
     * [`.updateCancelled(handler)`](#module_electron-updater.UpdaterSignal+updateCancelled)
     * [`.updateDownloaded(handler)`](#module_electron-updater.UpdaterSignal+updateDownloaded)
-
-
-* * *
 
 <a name="module_electron-updater.UpdaterSignal+login"></a>
 
@@ -245,9 +218,6 @@ Emitted when an authenticating proxy is asking for user credentials.
 | --- | --- |
 | handler | <code>module:electron-updater.__type</code> | 
 
-
-* * *
-
 <a name="module_electron-updater.UpdaterSignal+progress"></a>
 
 #### `updaterSignal.progress(handler)`
@@ -256,9 +226,6 @@ Emitted when an authenticating proxy is asking for user credentials.
 | Param | Type |
 | --- | --- |
 | handler | <code>callback</code> | 
-
-
-* * *
 
 <a name="module_electron-updater.UpdaterSignal+updateCancelled"></a>
 
@@ -269,9 +236,6 @@ Emitted when an authenticating proxy is asking for user credentials.
 | --- | --- |
 | handler | <code>callback</code> | 
 
-
-* * *
-
 <a name="module_electron-updater.UpdaterSignal+updateDownloaded"></a>
 
 #### `updaterSignal.updateDownloaded(handler)`
@@ -280,9 +244,6 @@ Emitted when an authenticating proxy is asking for user credentials.
 | Param | Type |
 | --- | --- |
 | handler | <code>callback</code> | 
-
-
-* * *
 
 
 <!-- end of generated block -->
